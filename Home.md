@@ -32,4 +32,12 @@ rpmファイルには 7x と書かれたslreleaseverファイルが入ってい�
 
 ## Q. 起動時にmore filesystems detected ... と出てディスクの自動マウントに失敗する
 
+OS起動時には通常は/etc/fstabに書かれているディスクを自動でマウントしますが、OSアップグレード後に
+
+　　　　mount: /dev/sdb1: more filesystems detected. This should not happen,
+  　　　　     use -t <type> to explicitly specify the filesystem type or
+    　　　　   use wipefs(8) to clean up the device.
+
+というメッセージが出て自動マウントに失敗することがあります。
+
 
