@@ -30,4 +30,6 @@ C. slreleasever ファイルにはデフォルトでは 7x と書いてあるの
 ようです。slreleasever ファイルは yum-conf-sl7x パッケージが提供していて、
 rpmファイルには 7x と書かれたslreleaseverファイルが入っています。
 
+## Q. 起動時にmore filesystems detected ... と出てディスクの自動マウントに失敗する
+
 
