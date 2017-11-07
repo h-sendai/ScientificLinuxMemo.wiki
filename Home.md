@@ -1,5 +1,3 @@
-Welcome to the ScientificLinuxMemo wiki!
-
 # Scientific Linuxについてのメモ
 
 ## Q. yum updateでlibgpod関連でエラーになる
