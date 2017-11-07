@@ -15,5 +15,18 @@ CentOS 7でも同様な現象がおきています：
 
 ## Q. SL 7.3 → 7.4へyum updateでアップデートできない
 
-A. 
+A. /etc/yum/vars/slreleasever ファイルに 7.3 と書いてあるなら
+7x に書き換えて yum clean all; yum update を実行する。
+あるいは
+
+    yum reinstall yum-conf-7x
+    yum clean all
+    yum update
+
+のほうが手で編集することがなく、間違いが少なくなるかもしれません。
+
+C. slreleasever ファイルには 7x と書いてあるのが正しいようだが
+何かのタイミングで 7.3 など "数字のなな ドット 数字"に書き換えられる
+ようです。slreleasever ファイルは yum-conf-sl7x パッケージが提供していて、
+rpmファイルには 7x と書かれたslreleaseverファイルが入っています。
 
