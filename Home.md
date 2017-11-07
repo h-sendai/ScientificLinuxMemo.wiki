@@ -12,4 +12,7 @@ A. libgpodパッケージが入っていて、EPELリポジトリを有効にし
 
 参考URL: <https://wiki.centos.org/Manuals/ReleaseNotes/CentOS7#head-281c090cc4fbc6bb5c7d4cd82a266fce807eee7c> Known Issueの最初の項目
 
+## Q. SL 7.3 → 7.4へyum updateでアップデートできない
+
+A. 
 
