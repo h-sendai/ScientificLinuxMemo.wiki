@@ -2,7 +2,10 @@
 
 Scientific Linuxのインストール、アップグレードなどで遭遇したトラブルと、解決方法についてのメモです。他に保存しておきたい事項などありましたら千代までお寄せください。よろしくおねがいいたします。
 
-## Q. yum updateでlibgpod関連でエラーになる
+- [yum updateでlibgpodでエラー](#libgpod)
+- [SL 7.3 → 7.4へyum updateでアップデートできない](#yum_update_73_74)
+
+## <a name="libgpod">Q. yum updateでlibgpod関連でエラーになる
 
 A. libgpodパッケージが入っていて、EPELリポジトリを有効にしている場合、EPELパッケージのほうが新しくてyumコマンドでアップデートできないことがあります。一度yum downgradeコマンドでバージョンを下げてから、yum updateするとよいようです：
 
@@ -13,7 +16,7 @@ A. libgpodパッケージが入っていて、EPELリポジトリを有効にし
 CentOS 7でも同様な現象がおきています：
 参考URL: <https://wiki.centos.org/Manuals/ReleaseNotes/CentOS7#head-281c090cc4fbc6bb5c7d4cd82a266fce807eee7c> Known Issueの最初の項目
 
-## Q. SL 7.3 → 7.4へyum updateでアップデートできない
+## <a name="yum_update_73_74">Q. SL 7.3 → 7.4へyum updateでアップデートできない
 
 A. /etc/yum/vars/slreleasever ファイルに 7.3 と書いてあるなら
 7x に書き換えて yum clean all; yum update を実行する。
