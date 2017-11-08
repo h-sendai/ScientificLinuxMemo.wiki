@@ -39,5 +39,35 @@ OS起動時には通常は/etc/fstabに書かれているディスクを自動�
     use wipefs(8) to clean up the device.
 
 というメッセージが出て自動マウントに失敗することがあります。
+対応する前にデータの保存を考えます。
+fstabを修正し、自動マウントしないようにして、手動でmountコマンドを使う
+などしてマウントし当該ディスクのデータをどこかにコピーしておきます。
+またSELinuxのラベルを付けているならls -lZなどでラベル値を把握しておきます。
+
+自動マウントできるようにするには、wipefsコマンドを使っていったんfilesystem signatureを消去します。
+現状のディスク上にあるfilesystem signataureはwipefsコマンドで取得できます。
+
+    wipefs /dev/sdb1
+
+ふたつ以上のファイルシステムが見つかっているはずなので次のように表示されます:
+
+    offset               type
+    ----------------------------------------------------------------
+    0x1d1c0fbfc00        zfs_member   [filesystem]
+                         LABEL: storage
+                         UUID:  10069572062843269480
+    0x0                  xfs   [filesystem]
+                         UUID:  71489dc7-328c-44ce-957b-42b283b7958e
+
+これは以前FreeBSDでファイルシステムとしてzfsで使っていたディスクをLinuxで
+転用しxfsでフォーマットして使っていた場合の例です。
+
+filesystem signatureを消すにはwipefs -o offset_value /dev/sdb1などと
+します。上のようにzfs_memberとでる場合はoffset値として表示されている
+ところ以外にもたくさんzfs_member signatureが書かれていますので
+wipefs -a /dev/sdb1とすると一気に全部消すことができます(が、xfsの
+ものも消えますので、Linuxでmountできなくなります)。
+消したあとmkfs.xfs /dev/sdb1などしてファイルシステムを作りなおし、
+保存しておいたデータをリストア、必要ならSELinuxのラベルを付けなおします。
 
 
