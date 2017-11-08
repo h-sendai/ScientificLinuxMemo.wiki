@@ -4,6 +4,7 @@ Scientific Linuxのインストール、アップグレードなどで遭遇し�
 
 - [yum updateでlibgpodでエラー](#libgpod)
 - [SL 7.3 → 7.4へyum updateでアップデートできない](#yum_update_73_74)
+- [起動時にmore filesystems detected ... と出てディスクの自動マウントに失敗する](#more_filesystems_detected)
 
 ## <a name="libgpod">Q. yum updateでlibgpod関連でエラーになる
 
@@ -33,7 +34,7 @@ C. slreleasever ファイルにはデフォルトでは 7x と書いてあるの
 ようです。slreleasever ファイルは yum-conf-sl7x パッケージが提供していて、
 rpmファイルには 7x と書かれたslreleaseverファイルが入っています。
 
-## Q. 起動時にmore filesystems detected ... と出てディスクの自動マウントに失敗する
+## <a name="more_filesystems_detected">Q. 起動時にmore filesystems detected ... と出てディスクの自動マウントに失敗する
 
 OS起動時には通常は/etc/fstabに書かれているディスクを自動でマウントしますが、OSアップグレード後に
 
