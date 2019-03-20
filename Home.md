@@ -77,7 +77,7 @@ wipefs -a /dev/sdb1とすると一気に全部消すことができます(が、
 消したあとmkfs.xfs /dev/sdb1などしてファイルシステムを作りなおし、
 保存しておいたデータをリストア、必要ならSELinuxのラベルを付けなおします。
 
-## <a name="omniorb">Q. EPELリポジトリを有効にしているとOmniORBのアップデートが走る]
+## <a name="omniorb">Q. EPELリポジトリを有効にしているとOmniORBのアップデートが走る
 
 SL 7/CentOS 7でDAQ-Middlewareをセットすると依存物としてomniORB 4.1.7が
 インストールされます。
