@@ -5,6 +5,7 @@ Scientific Linuxのインストール、アップグレードなどで遭遇し�
 - [yum updateでlibgpodでエラー](#libgpod)
 - [SL 7.3 → 7.4へyum updateでアップデートできない](#yum_update_73_74)
 - [起動時にmore filesystems detected ... と出てディスクの自動マウントに失敗する](#more_filesystems_detected)
+- [EPELリポジトリを有効にしているとOmniORBのアップデートが走る](#omniorb)
 
 ## <a name="libgpod">Q. yum updateでlibgpod関連でエラーになる
 
@@ -76,4 +77,17 @@ wipefs -a /dev/sdb1とすると一気に全部消すことができます(が、
 消したあとmkfs.xfs /dev/sdb1などしてファイルシステムを作りなおし、
 保存しておいたデータをリストア、必要ならSELinuxのラベルを付けなおします。
 
+## <a name="omniorb">Q. EPELリポジトリを有効にしているとOmniORBのアップデートが走る]
+
+SL 7/CentOS 7でDAQ-Middlewareをセットすると依存物としてomniORB 4.1.7が
+インストールされます。
+EPELリポジトリにあるomniORBのバージョンは4.2.0です。
+このためEPELリポジトリを有効にしているとomniORB 4.2.0へアップデートしようとして
+エラーで終了することがあります。
+DAQ-Middleware側でomniORB 4.2.xを利用するパッケージはまだ行っておりません。
+エラーになった場合は/etc/yum.confでomniORBパッケージをアップデートの対象
+にしないように対処してください。
+具体的には/etc/yum.confに以下の行を追加します。
+
+    exclude=omniORB*
 
