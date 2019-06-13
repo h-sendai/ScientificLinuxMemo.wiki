@@ -118,4 +118,4 @@ VirtualBox上でSL 7あるいはCentOS 7をインストールして起動する�
 
 と書き、rootでdracut -fを実行する:
 
-   root# dracut -f
+    root# dracut -f
