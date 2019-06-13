@@ -6,6 +6,7 @@ Scientific Linuxのインストール、アップグレードなどで遭遇し�
 - [SL 7.3 → 7.4へyum updateでアップデートできない](#yum_update_73_74)
 - [起動時にmore filesystems detected ... と出てディスクの自動マウントに失敗する](#more_filesystems_detected)
 - [EPELリポジトリを有効にしているとOmniORBのアップデートが走る](#omniorb)
+- [VirtualBoxにSL7/CentOS7をセットしたが起動に3分くらいかかる](#boot_too_long)
 
 ## <a name="libgpod">Q. yum updateでlibgpod関連でエラーになる
 
@@ -91,3 +92,30 @@ DAQ-Middleware側でomniORB 4.2.xを利用するパッケージはまだ行っ�
 
     exclude=omniORB*
 
+## <a name="boot_too_long">Q. VirtualBoxにSL7/CentOS7をセットしたが起動に3分くらいかかる
+
+VirtualBox上でSL 7あるいはCentOS 7をインストールして起動すると、SL 7/CentOS 7の
+起動に3分程度時間がかかることがあります(macOS上のVirtualBoxではおこりません
+でしたがWindows 10上のVirtualBoxで発生しました)。journalctlでログを見ると
+
+    systemd[1]: Received SIGRTMIN+20 from PID 330 (plymouthd).
+    kernel: floppy0: no floppy controllers found
+    kernel: work still pending
+    systemd[1]: Received SIGRTMIN+20 from PID 330 (plymouthd).
+    systemd-udevd[1428]: slow: '/bin/uname -p' [2413]
+    systemd-udevd[1416]: worker [1428] /bus/platform/drivers/parport_pc is taking a long time
+    systemd[1]: systemd-udev-settle.service: main process exited, code=exited, status=1/FAILURE
+    systemd[1]: Failed to start udev Wait for Complete Device Initialization.
+
+となっています。起動に3分程度かかるのは(存在しない)floppyの応答を
+まっているからのようでfloppy driverをカーネルのinitramfsから削除すると
+時間がかかることはなくなりました。floppy driverをinitramfsから削除
+する方法は次のとおりです:
+
+/etc/modprobe.d/floppy-blacklist.confに
+
+    blacklist floppy
+
+と書き、rootでdracut -fを実行する:
+
+   root# dracut -f
