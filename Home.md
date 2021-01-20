@@ -121,7 +121,7 @@ VirtualBox上でSL 7あるいはCentOS 7をインストールして起動する�
 
     root# dracut -f
 
-## <a name="intel_nic_line_rate">Q. [Intel NICを使っているがラインレートで読み取りができない]
+## <a name="intel_nic_line_rate">Q. Intel NICを使っているがラインレートで読み取りができない
 
 e1000eドライバを使うNICでSiTCP機器から1GbEで読み取りを行う場合を
 取り上げます。
@@ -153,7 +153,3 @@ root# ethtool -C enp0s3 rx-usecs 120
 ```
 root# ethtool -c enp0s3
 ```
-
-
-
-
