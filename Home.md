@@ -7,6 +7,7 @@ Scientific Linuxのインストール、アップグレードなどで遭遇し�
 - [起動時にmore filesystems detected ... と出てディスクの自動マウントに失敗する](#more_filesystems_detected)
 - [EPELリポジトリを有効にしているとOmniORBのアップデートが走る](#omniorb)
 - [VirtualBoxにSL7/CentOS7をセットしたが起動に3分くらいかかる](#boot_too_long)
+- [Intel NICを使っているがラインレートで読み取りができない](#intel_nic_line_rate)
 
 ## <a name="libgpod">Q. yum updateでlibgpod関連でエラーになる
 
@@ -119,3 +120,40 @@ VirtualBox上でSL 7あるいはCentOS 7をインストールして起動する�
 と書き、rootでdracut -fを実行する:
 
     root# dracut -f
+
+## <a name="intel_nic_line_rate">Q. [Intel NICを使っているがラインレートで読み取りができない]
+
+e1000eドライバを使うNICでSiTCP機器から1GbEで読み取りを行う場合を
+取り上げます。
+100MB/s程度では読めるがもう少し限界近くまで読みたい場合は秒間の割り込み回数を
+調整すると限界まで読めることがあります。
+
+e1000eドライバは割り込み回数制御について複数の動作モードを持ちます:
+
+- 0: オフ
+- 1: dynamic
+- 3: dynamic conservative (default)
+- 100 - 100000: 秒間割り込み制限数
+
+先頭の数値は下記ethtool rxusecsで指定する値です。
+
+割り込み回数は/proc/interruptsでわかります。読んだときの割り込み回数が
+取得できますが、割り込み回数が順次カウントされるもので1秒間の割り込み
+回数を知りたい場合は1秒置きにこのファイルを読んで引き算する必要が
+あります。
+これを見るとe1000eのdynamic conservativeは割り込みの最大値を4000回/秒
+に制限しているようにみえます。
+
+これを120マイクロ秒おきに変更するにはNICの名前をenp0s3だとして
+
+```
+root# ethtool -C enp0s3 rx-usecs 120
+```
+とします。現在値を取得するには次のコマンドを実行します:
+```
+root# ethtool -c enp0s3
+```
+
+
+
+
